@@ -1,8 +1,10 @@
-import json,subprocess,yaml
+import json,subprocess,yaml,pathlib
 from prefect import flow,task,get_run_logger
 @task(retries=2,retry_delay_seconds=10)
 def rejouer_pipeline():
- r=subprocess.run(['dvc','repro'],capture_output=True,text=True); get_run_logger().info(r.stdout[-800:])
+ dvc=pathlib.Path('.venv/Scripts/dvc.exe')
+ cmd=[str(dvc.resolve()),'repro'] if dvc.exists() else ['dvc','repro']
+ r=subprocess.run(cmd,capture_output=True,text=True); get_run_logger().info(r.stdout[-800:])
  if r.returncode: raise RuntimeError(r.stderr[-500:])
 @task
 def lire_metriques(): return json.load(open('reports/metrics.json'))
@@ -17,3 +19,5 @@ def notifier(m): get_run_logger().info(f"NOTIFICATION equipe : F1={m['f1']}")
 def reentrainement():
  rejouer_pipeline(); m=lire_metriques(); valider(m); notifier(m)
 if __name__=='__main__': reentrainement()
+
+

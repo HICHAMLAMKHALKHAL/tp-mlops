@@ -14,3 +14,4 @@ with mlflow.start_run(run_name=f'rf-{n}-{depth}') as run:
  mlflow.set_tags({'auteur':'local','commit':commit,'jeu_de_donnees':'transactions v1'}); ConfusionMatrixDisplay.from_predictions(yte,pred); plt.savefig('reports/confusion.png',dpi=110,bbox_inches='tight')
  mlflow.log_artifact('reports/confusion.png'); json.dump(dict(zip(X.columns,m.feature_importances_.round(4))),open('reports/importances.json','w'),indent=2); mlflow.log_artifact('reports/importances.json')
  mlflow.sklearn.log_model(m,name='model',input_example=Xte[:3],serialization_format='cloudpickle',registered_model_name='fraude'); print('F1 =',round(f1_score(yte,pred),4))
+

@@ -1,0 +1,12 @@
+mlflow
+scikit-learn
+pandas
+numpy
+joblib
+pyyaml
+matplotlib
+flaml[automl]
+dvc
+prefect
+h2o
+requests
