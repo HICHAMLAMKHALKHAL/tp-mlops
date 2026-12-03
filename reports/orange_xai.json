@@ -1,0 +1,28 @@
+{
+  "orange_version": "3.40.0",
+  "addon_version": "0.6.11",
+  "train_rows": 3750,
+  "test_rows": 1250,
+  "benali_probability": 0.94,
+  "base_probability": 0.08500000000000003,
+  "benali_shap_contributions": {
+    "montant": 0.401249997287523,
+    "anciennete": 0.06595000076573342,
+    "freq_24h": -0.0208833332976792,
+    "nuit=0": 0.2057833305594977,
+    "nuit=1": 0.20289999673725106
+  },
+  "feature_importance_auc_drop": {
+    "montant": 0.13413967559871873,
+    "anciennete": 0.1267843977220725,
+    "freq_24h": 0.13202398052575387,
+    "nuit": 0.137492373010627
+  },
+  "global_shap_mean_absolute": {
+    "montant": 0.11412149892879735,
+    "anciennete": 0.0574338332381177,
+    "freq_24h": 0.05416199981162013,
+    "nuit=0": 0.034718305272220945,
+    "nuit=1": 0.03619241632664731
+  }
+}

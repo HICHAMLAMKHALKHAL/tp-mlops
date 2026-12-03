@@ -1,4 +1,4 @@
-﻿# TPs MLOps 1 a 7
+﻿# TPs MLOps 1 a 8
 
 Projet realise dans `tp-mlops` avec Python 3.11, Java 17 et PowerShell.
 
@@ -33,4 +33,4 @@ Le worker Prefect `pool-tp` et le monitoring Node-RED tournent aussi. Pour relan
 
 ## Etapes qui demandent encore des applications graphiques
 
-Les workflows Orange et KNIME du TP5 ne sont pas construits sur ce poste et leurs captures manquent. Le TP6 H2O-3 n'est pas execute; Java 17 est disponible, mais le paquet H2O telecharge un serveur Java d'environ 280 Mo. Les scripts sont prepares dans `src/`; les syntheses et reponses sont dans `reports/`.
+Le TP8 inclut scripts, metriques, figures, fiche modele et reponses dans `src/`, `reports/` et `MODEL_CARD_TP08.md`. Orange 3.40 et Explain 0.6.11 sont presents. Pour ouvrir le workflow avec ses widgets Explain, depuis le projet : `$env:PYTHONPATH = (Get-Location).Path; & "C:\Program Files\Orange\Scripts\orange-canvas.exe" --config src.orange_tp8_config.Config workflows\explication-tp8.ows`. Le calcul reproductible est `"C:\Program Files\Orange\python.exe" src\orange_tp8.py`. Capture du workflow : `reports/orange_workflow.png`; figure des contributions calculees : `reports/orange_prediction.png`.
