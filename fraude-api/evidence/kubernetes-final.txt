@@ -1,0 +1,10 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES           SELECTOR
+deployment.apps/fraude-api   2/2     2            2           5m58s   api          fraude-api:2.0   app=fraude-api
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/fraude-api   ClusterIP   10.96.168.215   <none>        80/TCP    5m58s   app=fraude-api
+service/kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP   6m54s   <none>
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+pod/fraude-api-699c79b48f-jkm4n   1/1     Running   0          3m32s   10.244.0.14   tp-mlops-control-plane   <none>           <none>
+pod/fraude-api-699c79b48f-mqghx   1/1     Running   0          3m39s   10.244.0.13   tp-mlops-control-plane   <none>           <none>

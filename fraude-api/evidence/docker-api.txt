@@ -1,0 +1,3 @@
+GET /health: {"statut":"ok","version":"1.0","hote":"bae779bef953"}
+POST /predict: {"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"bae779bef953"}
+POST /predict incomplet: HTTP 422

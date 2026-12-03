@@ -1,0 +1,3 @@
+Rollout 1.0 -> 2.0 (client 40 s)
+Transition: 209 réponses v1.0 et 231 réponses v2.0; 0 erreur.
+Après rollout: 547 réponses v2.0; 0 erreur pendant l'essai de la release 2.1.

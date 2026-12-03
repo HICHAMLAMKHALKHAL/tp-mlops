@@ -1,0 +1,4 @@
+Scale: 4 pods Running, enregistrés dans pods-4-before-delete.txt.
+Le client a compté 69 réponses réparties sur quatre pods, 0 erreur (client-distribution-4pods.txt).
+Pod supprimé: fraude-api-d984fdc8d-dcf5q.
+Nouveau pod après réconciliation: fraude-api-d984fdc8d-l6xch; état dans pods-after-repair.txt.

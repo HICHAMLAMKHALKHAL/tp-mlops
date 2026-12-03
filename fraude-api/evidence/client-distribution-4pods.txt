@@ -1,0 +1,4 @@
+14:40:03 {'v1.0': 23} pods: 4 erreurs: 0
+14:40:05 {'v1.0': 47} pods: 4 erreurs: 0
+réponses par pod : {'fraude-api-d984fdc8d-dcf5q': 12, 'fraude-api-d984fdc8d-pb7xw': 21, 'fraude-api-d984fdc8d-wd6zv': 20, 'fraude-api-d984fdc8d-wlth2': 16} | versions: {'v1.0': 69} | erreurs: 0
+pod "client" deleted from default namespace

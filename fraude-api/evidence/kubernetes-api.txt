@@ -1,0 +1,2 @@
+GET /health: {"statut":"ok","version":"1.0","hote":"fraude-api-d984fdc8d-pb7xw"}
+POST /predict: {"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-d984fdc8d-pb7xw"}

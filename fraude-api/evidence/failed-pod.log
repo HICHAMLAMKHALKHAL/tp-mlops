@@ -1,0 +1,8 @@
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/app/api/main.py", line 12, in <module>
+    MODEL = joblib.load(MODEL_PATH)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+    with open(filename, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'

@@ -1,0 +1,5 @@
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+fraude-api-d984fdc8d-dcf5q   1/1     Running   0          8s    10.244.0.9   tp-mlops-control-plane   <none>           <none>
+fraude-api-d984fdc8d-pb7xw   1/1     Running   0          77s   10.244.0.5   tp-mlops-control-plane   <none>           <none>
+fraude-api-d984fdc8d-wd6zv   1/1     Running   0          8s    10.244.0.8   tp-mlops-control-plane   <none>           <none>
+fraude-api-d984fdc8d-wlth2   1/1     Running   0          77s   10.244.0.6   tp-mlops-control-plane   <none>           <none>
