@@ -1,0 +1,10 @@
+TP8 - Explicabilite XAI
+1. Message: ? Votre operation presente un risque eleve, notamment en raison de son horaire nocturne et de son montant. ? Meme operation de jour: P(fraude)=0,098 au lieu d'environ 0,890. Montant 530 MAD: environ 0,415. Demander 92 mois d'anciennete est peu realiste et peu actionnable.
+2. MDI mesure les gains de separation internes; permutation mesure la baisse du score quand une variable est brouillee; SHAP repartit la prediction entre contributions. Nuit a MDI=0,093 et permutation F1=0,193 dans le point de controle; les methodes mesurent des choses differentes et ne donnent pas le meme classement.
+3. Montant et nuit restent positifs dans les essais LIME; anciennete change de signe selon le voisinage et frequence peut aussi changer. Repeter graines/voisinages, communiquer seulement les facteurs stables et controler avec une autre methode.
+4. statut_enquete est connue apres l'enquete: fuite de cible. Elle domine la permutation a 0,754 et donne F1 artificiel=0,9323. Un score anormal et une variable absente au moment de decision doivent declencher un audit.
+5. Logistique avec log(montant): F1=0,8593; foret: 0,8636. Pour bloquer un paiement, privilegier une solution auditable avec seuil valide et revue humaine; ne pas laisser le score seul decider.
+6. Le groupe B a davantage de clients recents; anciennete peut servir de proxy. FPR A=1,08 %, B=2,13 %, rappels proches: 84,62 % et 85,51 %. Suivre le FPR avec intervalles de confiance et groupes legalement pertinents.
+7. Comparer memes population/cible/unites. SHAP Python est en probabilite, H2O en log-cotes, Orange separe les modalites de nuit. Convertir les unites si necessaire, regrouper les modalites et indiquer methode et reference.
+8. Le controle de concentration detecte une variable dominante meme renommee. Fuite: 0,754/(0,754+0,285+0,056+0,046+0,045)=63,6 %, au-dessus du seuil 60 %. Modele normal: tete=44,2 %. Completer par provenance et liste blanche de variables.
+9. Garder version/ID modele, donnees/split, commit/graine, entrees, score, seuil/decision, explication, horodatage, run MLflow, groupe de surveillance et revue humaine.

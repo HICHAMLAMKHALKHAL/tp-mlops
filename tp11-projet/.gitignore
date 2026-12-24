@@ -1,0 +1,7 @@
+api/.env
+web_django/db.sqlite3
+**/__pycache__/
+app_mobile/node_modules/
+app_mobile/.expo/
+app_fraude/.dart_tool/
+app_fraude/build/

@@ -1,0 +1,1 @@
+Configuration r?seau du parcours React Native : l?URL locale est `http://localhost:8000/v1/predict` pour le navigateur Expo sur le m?me poste. Sur appareil physique, remplacer localhost par l?IP LAN du poste ; la cl? de d?mo int?gr?e au client ne convient pas ? une application publique. En navigateur, autoriser l?origine exacte Expo dans ORIGINES_WEB.

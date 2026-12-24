@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+flask
+requests
+pytest
+httpx
+trustme
+python-dotenv
+joblib
+pandas
+scikit-learn

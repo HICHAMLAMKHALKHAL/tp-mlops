@@ -1,0 +1,8 @@
+TP7 - Automatisation des workflows
+1. Prefect orchestre les taches Python; Node-RED relie visuellement evenements et services; CI lance tests/validations a chaque changement de code.
+2. Prefect doit notifier l'echec. L'equipe a besoin du run ID, logs, parametres, metriques, commit, donnees et cause. Node-RED peut surveiller l'API, alerter et journaliser l'incident.
+3. Deux retries conviennent aux pannes transitoires du pipeline. Une validation deterministe echoue pour une raison de donnees/seuil; la repeter sans changement ne corrige rien et peut masquer le probleme.
+4. Un bouton sans controle peut lancer trop d'entrainements ou promouvoir un modele invalide. Ajouter authentification, droits, limite de frequence, validation et approbation de promotion.
+5. La regle otherwise a traite une erreur HTTP comme une prediction normale. Toute surveillance doit distinguer et tester succes, anomalie et panne.
+6. L'interface graphique facilite la creation, mais ses changements sont moins faciles a relire/fusionner. L'export JSON aide le diff/versionnement, sans inclure necessairement secrets, dependances, configuration externe ou etat d'execution.
+7. Une derive de distribution ou hausse du taux d'alertes peut declencher un retrain. La detecter par metriques sur fenetres recentes puis emettre un evenement vers l'orchestrateur.

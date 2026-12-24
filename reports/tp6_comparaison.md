@@ -1,4 +1,4 @@
-﻿| Critere | Manuel TP3 | H2O AutoML | FLAML |
+| Critere | Manuel TP3 | H2O AutoML | FLAML |
 |---|---:|---:|---:|
 | F1 jeu de test | 0.8669 | non execute | 0.8441 |
 | Modele retenu | foret aleatoire 500 arbres, profondeur 16 | — | LightGBM |

@@ -1,4 +1,4 @@
-﻿| Approche | F1 classe 1 | Temps humain | Temps machine | Cout | Explicabilite | Export |
+| Approche | F1 classe 1 | Temps humain | Temps machine | Cout | Explicabilite | Export |
 |---|---:|---:|---:|---:|---|---|
 | Manuel TP3 | 0.8669 | ~2 h | ~5 min (reference PDF) | 0 MAD | bonne | MLflow |
 | FLAML 60 s | 0.8636 | ~5 min | 60 s | 0 MAD | moyenne | MLflow |

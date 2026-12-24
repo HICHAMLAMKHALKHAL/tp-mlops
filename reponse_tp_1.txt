@@ -1,0 +1,6 @@
+TP1 - Decouverte de la boite a outils MLOps
+1. Un parametre est choisi avant l'entrainement (ex. max_depth=12). Une metrique est mesuree apres l'entrainement ou l'evaluation (ex. F1=0,8669).
+2. Si les F1 sont equivalents selon la tolerance metier, choisir l'execution la plus rapide et la moins couteuse. Sinon, retenir le meilleur score en tenant compte du cout des faux positifs et faux negatifs.
+3. Une version est immuable; l'alias production peut pointer vers une autre version. Le service utilise l'alias pour promouvoir ou annuler une version sans modifier son code.
+4. Le fichier .dvc est un pointeur contenant notamment chemin, taille et empreinte. Git suit le pointeur; DVC garde le contenu dans son cache/remote. Suivre le CSV dans Git alourdirait l'historique.
+5. Journaliser au moins le commit Git et l'empreinte/version des donnees. Ajouter versions des dependances, graine, parametres et identifiant du run renforce la reproductibilite.

@@ -1,0 +1,6 @@
+TP4 - Versionnement des donnees DVC
+1. Supprimer le gros fichier dans un commit ne supprime pas les blobs des anciens commits. L'historique Git conserve donc l'espace utilise.
+2. Le .dvc indique chemin, taille, empreinte; les octets sont dans le cache DVC ou le remote. Git ne garde que le manifeste.
+3. git checkout v1 sans dvc checkout peut laisser des donnees de travail v2 avec code/pointeurs v1. On risque un entrainement incoherent; synchroniser les donnees avec dvc checkout/pull.
+4. DVC compare empreintes de code, dependances et parametres. Changer uniquement max_depth invalide l'entrainement et l'evaluation dependante, pas la preparation si ses entrees n'ont pas change.
+5. DVC suit donnees et etapes de pipeline; MLflow suit runs, parametres, metriques, artefacts et versions de modeles. Ils sont complementaires.

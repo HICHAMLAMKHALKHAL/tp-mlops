@@ -1,0 +1,9 @@
+TP9 - Docker et Kubernetes
+1. L'image est le paquet immuable code/dependances/systeme; le conteneur est une instance executee. Apres modification de api/main.py, reconstruire l'image, la charger dans kind et redeployer les pods.
+2. == fixe les versions. Une version scikit-learn differente de celle ayant serialize le modele (1.9.1) peut donner avertissement, incompatibilite ou resultat different.
+3. Durees consignees: 2,49 s avec couches dans le bon ordre; 181,01 s pour reconstruction mal ordonnee (premiere: 160,57 s). Copier le code avant pip invalide la couche parent et refait l'installation; isoler requirements permet le cache.
+4. RUN execute a la construction; CMD definit le processus par defaut au demarrage. --host 0.0.0.0 ecoute dans le conteneur sur toutes les interfaces. EXPOSE ne publie pas le port sur l'hote; il faut -p ou Service/port-forward.
+5. Deployment maintient les pods; Service donne une adresse stable et distribue le trafic. Le selector app: fraude-api doit correspondre aux labels. app: fraude ne selectionnerait aucun pod.
+6. 0/1: conteneur actif mais readinessProbe pas encore satisfaite; 1/1: pret pour le trafic. Sans readinessProbe, le pod defectueux 2.1 pourrait recevoir des requetes et faire echouer les clients.
+7. Le rapport consigne zero erreur pendant le rollout 1.0 vers 2.0. preStop laisse au Service le temps de retirer le pod des endpoints et aux requetes en cours de finir.
+8. Coherence: Benali = 0,8899 local, Docker et Kubernetes. Portabilite: docker save/load conserve l'image et son ID. Evolutivite: passage 2 a 4 pods, trafic reparti, pod supprime recree; les tests consignes n'ont pas signale d'erreur.

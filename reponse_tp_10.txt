@@ -1,0 +1,11 @@
+TP10 - API REST et securite
+Etat: les 5 tests automatises passent. Les mesures de charge et attaques HTTP/HTTPS/Docker ne sont pas consignees.
+1. FastAPI 422 aide le client car il identifie une requete/champ invalide. Flask 500 presente l'erreur comme panne serveur et donne moins d'indication exploitable.
+2. 404: route inconnue; 405: route connue mais methode incorrecte; 422: route/methode acceptes mais donnees invalides.
+3. Les medianes ne sont pas mesurees ici; lancer tests/charge.py sur API normale et main_lent.py. Les tests fonctionnels testent les reponses, pas les performances. Un test de charge detecte le rechargement du modele par appel.
+4. Debits non mesures dans le projet. Avec 2 workers, le compteur en memoire est distinct par processus; la limite globale n'est pas exactement 60/min. Utiliser compteur partage (Redis) ou reverse proxy.
+5. Non. Une cle forte en HTTP reste lisible par un espion. Combiner authentification et TLS/HTTPS.
+6. Limiter aussi les echecs par IP/reseau, avec delai progressif, surveillance et blocage temporaire. Le limiteur par cle valide ne stoppe pas les essais de cles invalides.
+7. .gitignore evite le commit de .env; .dockerignore evite son inclusion dans le contexte/image Docker. En production, injecter la cle via gestionnaire de secrets de la plateforme, jamais code/image.
+8. nuit=7 peut produire un score plausible mais invalide et une decision silencieusement fausse. Une erreur 500 echoue visiblement.
+9. Code: schema/validation, cle, limite, erreurs, journal. Deploiement: TLS, gestion des secrets, utilisateur conteneur non privilegie, reseau/proxy et supervision. Les deux couches se completent.

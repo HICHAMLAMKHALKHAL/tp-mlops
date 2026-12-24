@@ -1,0 +1,6 @@
+TP3 - Modeles et artefacts MLflow
+1. MLmodel decrit flavors, signature et entree; requirements.txt/conda.yaml decrivent les dependances; python_env.yaml decrit l'environnement Python. Ils permettent de comprendre et recharger le modele.
+2. Une version est immuable et numerotee; un alias (staging/production) est un nom mobile. Le service charge l'alias pour une promotion ou un rollback sans changement du code client.
+3. Consulter version du modele, parametres, metriques, signature, artefacts, donnees/split, commit, seuil, date, identifiant de run et explication locale.
+4. Les tags commit et version de donnees relient le modele au code et aux donnees exacts. Ils permettent audit et reproduction.
+5. La signature documente noms/types/formes d'entree et sortie. L'API peut valider les requetes et detecter une incompatibilite avant l'inference.

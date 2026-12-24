@@ -1,0 +1,9 @@
+TP5 - AutoML et low-code
+Etat: les workflows Orange/KNIME et leurs captures demandes sont absents; la comparaison est documentee mais le TP n'est pas complet.
+1. Avec environ 11,4 % de fraudes, predire toujours legitime atteint deja environ 88,6 % d'exactitude. CA=0,904 masque donc une detection faible; F1=0,478 reflete le compromis precision/rappel de la classe minoritaire. Le kNN depend des distances: le montant dominait sans mise a l'echelle; normaliser equilibre les variables et fait monter F1 a 0,780.
+2. Sans graine, splits/arbres/essais changent, donc les resultats sont moins reproductibles. KNIME: activer Replicable training et fixer la graine; scikit-learn: random_state; FLAML: seed.
+3. Une fraude manquee peut couter plus cher, mais trop de fausses alertes surcharge les equipes et les clients. Deplacer le seuil selon le cout attendu, puis valider precision, rappel et volume d'alertes sur donnees independantes.
+4. KNIME attend une cible categorielle pour classifier, d'ou Number to String si fraude est numerique. Dans Orange, definir fraude comme cible categorielle. Sinon la cible peut etre absente ou traitee comme continue.
+5. KNIME AutoML et FLAML essaient des modeles/configurations et comparent des scores. L'utilisateur reste responsable des donnees, cible, fuites, metrique et validation. FLAML garde ses essais/resultats; KNIME garde le workflow et ses noeuds/scorers.
+6. Versionner .ows, .knwf et modele avec Git; utiliser DVC pour les gros artefacts. Orange/KNIME Analytics ne sont pas seuls un service de production: il faut runtime/API, packaging, supervision, versions et controle d'acces.
+7. Non. Le low-code reste utile au prototypage, a l'apprentissage et aux analystes/metiers. La production se choisit aussi selon qualite, cout, reproductibilite et exploitation.

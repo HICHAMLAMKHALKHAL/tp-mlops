@@ -1,0 +1,107 @@
+REPONSES CORRIGEES - TP MLOps 1 A 11
+Projet : tp-mlops
+
+Note : les reponses conceptuelles sont completees. Les chiffres sont ceux consignes dans le projet. Pour les exercices non executes, je le precise au lieu d'inventer une mesure.
+
+TP1 - Decouverte de la boite a outils MLOps
+1. Un parametre est choisi avant l'entrainement (ex. max_depth=12). Une metrique est mesuree apres l'entrainement ou l'evaluation (ex. F1=0,8669).
+2. Si les F1 sont equivalents selon la tolerance metier, choisir l'execution la plus rapide et la moins couteuse. Sinon, retenir le meilleur score en tenant compte du cout des faux positifs et faux negatifs.
+3. Une version est immuable; l'alias production peut pointer vers une autre version. Le service utilise l'alias pour promouvoir ou annuler une version sans modifier son code.
+4. Le fichier .dvc est un pointeur contenant notamment chemin, taille et empreinte. Git suit le pointeur; DVC garde le contenu dans son cache/remote. Suivre le CSV dans Git alourdirait l'historique.
+5. Journaliser au moins le commit Git et l'empreinte/version des donnees. Ajouter versions des dependances, graine, parametres et identifiant du run renforce la reproductibilite.
+
+TP2 - Pipeline MLOps simple
+1. Le split doit etre prepare une seule fois et partage entre les etapes. Le refaire pendant l'entrainement pourrait changer les lignes de train/test et rendrait les comparaisons incoherentes.
+2. Le run parent resume le pipeline; les runs enfants isolent preparation, entrainement et evaluation, avec parametres, metriques, artefacts et erreurs propres.
+3. Le seuil 0,82 est pedagogique. En projet reel, le choisir sur validation selon le cout des fraudes manquees et fausses alertes, le volume de revue acceptable et les contraintes metier; le figer avant le test final.
+4. Sans versionner params.yaml, les runs ne sont pas reproductibles et l'equipe ne sait plus quels reglages ont produit chaque modele. Les parametres doivent etre versionnes et journalises.
+5. L'entrainement/la recherche de modeles est souvent la plus couteuse. Mesurer sa duree, utiliser le cache et ne rejouer que les etapes affectees.
+6. Non. Le split a change les exemples exacts et donc la difficulte du jeu de test. Le F1 mesure la performance sur ce jeu, il ne prouve pas une degradation du modele. Comparer sur le meme test, ou avec des evaluations controlees repetees.
+
+TP3 - Modeles et artefacts MLflow
+1. MLmodel decrit flavors, signature et entree; requirements.txt/conda.yaml decrivent les dependances; python_env.yaml decrit l'environnement Python. Ils permettent de comprendre et recharger le modele.
+2. Une version est immuable et numerotee; un alias (staging/production) est un nom mobile. Le service charge l'alias pour une promotion ou un rollback sans changement du code client.
+3. Consulter version du modele, parametres, metriques, signature, artefacts, donnees/split, commit, seuil, date, identifiant de run et explication locale.
+4. Les tags commit et version de donnees relient le modele au code et aux donnees exacts. Ils permettent audit et reproduction.
+5. La signature documente noms/types/formes d'entree et sortie. L'API peut valider les requetes et detecter une incompatibilite avant l'inference.
+
+TP4 - Versionnement des donnees DVC
+1. Supprimer le gros fichier dans un commit ne supprime pas les blobs des anciens commits. L'historique Git conserve donc l'espace utilise.
+2. Le .dvc indique chemin, taille, empreinte; les octets sont dans le cache DVC ou le remote. Git ne garde que le manifeste.
+3. git checkout v1 sans dvc checkout peut laisser des donnees de travail v2 avec code/pointeurs v1. On risque un entrainement incoherent; synchroniser les donnees avec dvc checkout/pull.
+4. DVC compare empreintes de code, dependances et parametres. Changer uniquement max_depth invalide l'entrainement et l'evaluation dependante, pas la preparation si ses entrees n'ont pas change.
+5. DVC suit donnees et etapes de pipeline; MLflow suit runs, parametres, metriques, artefacts et versions de modeles. Ils sont complementaires.
+
+TP5 - AutoML et low-code
+Etat: les workflows Orange/KNIME et leurs captures demandes sont absents; la comparaison est documentee mais le TP n'est pas complet.
+1. Avec environ 11,4 % de fraudes, predire toujours legitime atteint deja environ 88,6 % d'exactitude. CA=0,904 masque donc une detection faible; F1=0,478 reflete le compromis precision/rappel de la classe minoritaire. Le kNN depend des distances: le montant dominait sans mise a l'echelle; normaliser equilibre les variables et fait monter F1 a 0,780.
+2. Sans graine, splits/arbres/essais changent, donc les resultats sont moins reproductibles. KNIME: activer Replicable training et fixer la graine; scikit-learn: random_state; FLAML: seed.
+3. Une fraude manquee peut couter plus cher, mais trop de fausses alertes surcharge les equipes et les clients. Deplacer le seuil selon le cout attendu, puis valider precision, rappel et volume d'alertes sur donnees independantes.
+4. KNIME attend une cible categorielle pour classifier, d'ou Number to String si fraude est numerique. Dans Orange, definir fraude comme cible categorielle. Sinon la cible peut etre absente ou traitee comme continue.
+5. KNIME AutoML et FLAML essaient des modeles/configurations et comparent des scores. L'utilisateur reste responsable des donnees, cible, fuites, metrique et validation. FLAML garde ses essais/resultats; KNIME garde le workflow et ses noeuds/scorers.
+6. Versionner .ows, .knwf et modele avec Git; utiliser DVC pour les gros artefacts. Orange/KNIME Analytics ne sont pas seuls un service de production: il faut runtime/API, packaging, supervision, versions et controle d'acces.
+7. Non. Le low-code reste utile au prototypage, a l'apprentissage et aux analystes/metiers. La production se choisit aussi selon qualite, cout, reproductibilite et exploitation.
+
+TP6 - AutoML H2O / FLAML
+Etat: FLAML est mesure; le rapport indique que H2O AutoML n'a pas ete execute. Les questions supposant un resultat H2O sont donc traitees conceptuellement.
+1. Un Stacked Ensemble combine plusieurs modeles de base via un meta-modele. Il peut ameliorer le score mais rend l'explication client plus complexe; produire une explication locale validee et la communiquer avec prudence.
+2. max_models borne le nombre d'essais, seed favorise la reproductibilite, exclure Deep Learning evite ici des essais couteux et moins deterministes. max_runtime_secs=60 depend de la machine et peut interrompre des essais; le nombre de modeles varie.
+3. H2O implique serveur Java, echange API/reseau et serialisation; FLAML est charge dans le processus Python. Mesures du projet: manuel 31,4 ms, FLAML 6,6 ms; H2O non mesure. En temps reel, choisir apres validation qualite/latence/robustesse; FLAML est ici le candidat mesure le plus rapide.
+4. Object not found signifie que le modele H2O n'est pas disponible dans l'etat memoire du serveur, par exemple apres redemarrage. Une sonde de sante verifiant le modele et une inference periodique peuvent declencher une alerte.
+5. Au TP6, manuel F1=0,8669 et FLAML F1=0,8441; H2O n'a pas de mesure dans le rapport. Choisir aussi selon latence, taille, cout, stabilite, dependances, explicabilite, securite et maintenance.
+6. Conserver donnees/empreintes, code/commit, split, graine, configuration AutoML, versions H2O/Java/Python/paquets, metriques, artefact et environnement.
+
+TP7 - Automatisation des workflows
+1. Prefect orchestre les taches Python; Node-RED relie visuellement evenements et services; CI lance tests/validations a chaque changement de code.
+2. Prefect doit notifier l'echec. L'equipe a besoin du run ID, logs, parametres, metriques, commit, donnees et cause. Node-RED peut surveiller l'API, alerter et journaliser l'incident.
+3. Deux retries conviennent aux pannes transitoires du pipeline. Une validation deterministe echoue pour une raison de donnees/seuil; la repeter sans changement ne corrige rien et peut masquer le probleme.
+4. Un bouton sans controle peut lancer trop d'entrainements ou promouvoir un modele invalide. Ajouter authentification, droits, limite de frequence, validation et approbation de promotion.
+5. La regle otherwise a traite une erreur HTTP comme une prediction normale. Toute surveillance doit distinguer et tester succes, anomalie et panne.
+6. L'interface graphique facilite la creation, mais ses changements sont moins faciles a relire/fusionner. L'export JSON aide le diff/versionnement, sans inclure necessairement secrets, dependances, configuration externe ou etat d'execution.
+7. Une derive de distribution ou hausse du taux d'alertes peut declencher un retrain. La detecter par metriques sur fenetres recentes puis emettre un evenement vers l'orchestrateur.
+
+TP8 - Explicabilite XAI
+1. Message: ? Votre operation presente un risque eleve, notamment en raison de son horaire nocturne et de son montant. ? Meme operation de jour: P(fraude)=0,098 au lieu d'environ 0,890. Montant 530 MAD: environ 0,415. Demander 92 mois d'anciennete est peu realiste et peu actionnable.
+2. MDI mesure les gains de separation internes; permutation mesure la baisse du score quand une variable est brouillee; SHAP repartit la prediction entre contributions. Nuit a MDI=0,093 et permutation F1=0,193 dans le point de controle; les methodes mesurent des choses differentes et ne donnent pas le meme classement.
+3. Montant et nuit restent positifs dans les essais LIME; anciennete change de signe selon le voisinage et frequence peut aussi changer. Repeter graines/voisinages, communiquer seulement les facteurs stables et controler avec une autre methode.
+4. statut_enquete est connue apres l'enquete: fuite de cible. Elle domine la permutation a 0,754 et donne F1 artificiel=0,9323. Un score anormal et une variable absente au moment de decision doivent declencher un audit.
+5. Logistique avec log(montant): F1=0,8593; foret: 0,8636. Pour bloquer un paiement, privilegier une solution auditable avec seuil valide et revue humaine; ne pas laisser le score seul decider.
+6. Le groupe B a davantage de clients recents; anciennete peut servir de proxy. FPR A=1,08 %, B=2,13 %, rappels proches: 84,62 % et 85,51 %. Suivre le FPR avec intervalles de confiance et groupes legalement pertinents.
+7. Comparer memes population/cible/unites. SHAP Python est en probabilite, H2O en log-cotes, Orange separe les modalites de nuit. Convertir les unites si necessaire, regrouper les modalites et indiquer methode et reference.
+8. Le controle de concentration detecte une variable dominante meme renommee. Fuite: 0,754/(0,754+0,285+0,056+0,046+0,045)=63,6 %, au-dessus du seuil 60 %. Modele normal: tete=44,2 %. Completer par provenance et liste blanche de variables.
+9. Garder version/ID modele, donnees/split, commit/graine, entrees, score, seuil/decision, explication, horodatage, run MLflow, groupe de surveillance et revue humaine.
+
+TP9 - Docker et Kubernetes
+1. L'image est le paquet immuable code/dependances/systeme; le conteneur est une instance executee. Apres modification de api/main.py, reconstruire l'image, la charger dans kind et redeployer les pods.
+2. == fixe les versions. Une version scikit-learn differente de celle ayant serialize le modele (1.9.1) peut donner avertissement, incompatibilite ou resultat different.
+3. Durees consignees: 2,49 s avec couches dans le bon ordre; 181,01 s pour reconstruction mal ordonnee (premiere: 160,57 s). Copier le code avant pip invalide la couche parent et refait l'installation; isoler requirements permet le cache.
+4. RUN execute a la construction; CMD definit le processus par defaut au demarrage. --host 0.0.0.0 ecoute dans le conteneur sur toutes les interfaces. EXPOSE ne publie pas le port sur l'hote; il faut -p ou Service/port-forward.
+5. Deployment maintient les pods; Service donne une adresse stable et distribue le trafic. Le selector app: fraude-api doit correspondre aux labels. app: fraude ne selectionnerait aucun pod.
+6. 0/1: conteneur actif mais readinessProbe pas encore satisfaite; 1/1: pret pour le trafic. Sans readinessProbe, le pod defectueux 2.1 pourrait recevoir des requetes et faire echouer les clients.
+7. Le rapport consigne zero erreur pendant le rollout 1.0 vers 2.0. preStop laisse au Service le temps de retirer le pod des endpoints et aux requetes en cours de finir.
+8. Coherence: Benali = 0,8899 local, Docker et Kubernetes. Portabilite: docker save/load conserve l'image et son ID. Evolutivite: passage 2 a 4 pods, trafic reparti, pod supprime recree; les tests consignes n'ont pas signale d'erreur.
+
+TP10 - API REST et securite
+Etat: les 5 tests automatises passent. Les mesures de charge et attaques HTTP/HTTPS/Docker ne sont pas consignees.
+1. FastAPI 422 aide le client car il identifie une requete/champ invalide. Flask 500 presente l'erreur comme panne serveur et donne moins d'indication exploitable.
+2. 404: route inconnue; 405: route connue mais methode incorrecte; 422: route/methode acceptes mais donnees invalides.
+3. Les medianes ne sont pas mesurees ici; lancer tests/charge.py sur API normale et main_lent.py. Les tests fonctionnels testent les reponses, pas les performances. Un test de charge detecte le rechargement du modele par appel.
+4. Debits non mesures dans le projet. Avec 2 workers, le compteur en memoire est distinct par processus; la limite globale n'est pas exactement 60/min. Utiliser compteur partage (Redis) ou reverse proxy.
+5. Non. Une cle forte en HTTP reste lisible par un espion. Combiner authentification et TLS/HTTPS.
+6. Limiter aussi les echecs par IP/reseau, avec delai progressif, surveillance et blocage temporaire. Le limiteur par cle valide ne stoppe pas les essais de cles invalides.
+7. .gitignore evite le commit de .env; .dockerignore evite son inclusion dans le contexte/image Docker. En production, injecter la cle via gestionnaire de secrets de la plateforme, jamais code/image.
+8. nuit=7 peut produire un score plausible mais invalide et une decision silencieusement fausse. Une erreur 500 echoue visiblement.
+9. Code: schema/validation, cle, limite, erreurs, journal. Deploiement: TLS, gestion des secrets, utilisateur conteneur non privilegie, reseau/proxy et supervision. Les deux couches se completent.
+
+TP11 - Applications web et mobiles
+Etat: Django check et migrations passent; les essais complets navigateur/mobile/conteneur ne sont pas tous consignes.
+1. Le modele calcule sur les valeurs numeriques et ignore les regles metier. Validation dans formulaire Flask v2, schema Pydantic API, formulaire Django et validation mobile.
+2. Flask embarque une copie du modele et doit etre redeploye avec elle. Django appelle le contrat API; on peut changer le modele cote API sans republier le site si le contrat reste compatible.
+3. models.py definit les enregistrements; forms.py valide les champs; views.py orchestre et appelle le service; urls.py relie routes/vues; admin.py configure l'administration. La base garde l'historique applicatif; les logs API gardent des metadonnees techniques minimales sans donnees personnelles.
+4. Le navigateur applique CORS entre origines. Django serveur-a-serveur et application native ne sont pas soumis a la politique CORS du navigateur. Pour le port 8090, ajouter http://localhost:8090 a ORIGINES_WEB puis redemarrer l'API.
+5. Dans emulateur Android, localhost designe l'emulateur; 10.0.2.2 designe l'hote. Chrome utilise localhost du poste, donc 10.0.2.2 y echoue. Flutter choisit via kIsWeb: localhost web, 10.0.2.2 emulateur. Telephone reel: IP LAN du poste.
+6. Tester la couche service isole reseau, authentification, statuts HTTP, parsing et timeout des problemes d'ecran. Sans timeout, le chargement peut durer indefiniment.
+7. Etats: saisie initiale, chargement, succes, erreur. Desactiver le bouton pendant l'appel evite les doublons et rend l'attente visible.
+8. Le contrat HTTP versionne et les routes/JSON stables permettent de remplacer le processus local par un conteneur sans modifier les applications.
+9. Une cle integree dans un client mobile distribue est extractible et n'est pas secrete. Pour une application publique: authentifier les utilisateurs, garder les secrets cote serveur, utiliser des jetons courts et limiter le debit.
+10. En production: API HTTPS avec certificat valide; cote Android desactiver HTTP en clair et n'autoriser que les domaines securises. Ne pas embarquer une cle de demonstration.

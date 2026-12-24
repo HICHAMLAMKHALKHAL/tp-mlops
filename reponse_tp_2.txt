@@ -1,0 +1,7 @@
+TP2 - Pipeline MLOps simple
+1. Le split doit etre prepare une seule fois et partage entre les etapes. Le refaire pendant l'entrainement pourrait changer les lignes de train/test et rendrait les comparaisons incoherentes.
+2. Le run parent resume le pipeline; les runs enfants isolent preparation, entrainement et evaluation, avec parametres, metriques, artefacts et erreurs propres.
+3. Le seuil 0,82 est pedagogique. En projet reel, le choisir sur validation selon le cout des fraudes manquees et fausses alertes, le volume de revue acceptable et les contraintes metier; le figer avant le test final.
+4. Sans versionner params.yaml, les runs ne sont pas reproductibles et l'equipe ne sait plus quels reglages ont produit chaque modele. Les parametres doivent etre versionnes et journalises.
+5. L'entrainement/la recherche de modeles est souvent la plus couteuse. Mesurer sa duree, utiliser le cache et ne rejouer que les etapes affectees.
+6. Non. Le split a change les exemples exacts et donc la difficulte du jeu de test. Le F1 mesure la performance sur ce jeu, il ne prouve pas une degradation du modele. Comparer sur le meme test, ou avec des evaluations controlees repetees.

@@ -1,0 +1,8 @@
+TP6 - AutoML H2O / FLAML
+Etat: FLAML est mesure; le rapport indique que H2O AutoML n'a pas ete execute. Les questions supposant un resultat H2O sont donc traitees conceptuellement.
+1. Un Stacked Ensemble combine plusieurs modeles de base via un meta-modele. Il peut ameliorer le score mais rend l'explication client plus complexe; produire une explication locale validee et la communiquer avec prudence.
+2. max_models borne le nombre d'essais, seed favorise la reproductibilite, exclure Deep Learning evite ici des essais couteux et moins deterministes. max_runtime_secs=60 depend de la machine et peut interrompre des essais; le nombre de modeles varie.
+3. H2O implique serveur Java, echange API/reseau et serialisation; FLAML est charge dans le processus Python. Mesures du projet: manuel 31,4 ms, FLAML 6,6 ms; H2O non mesure. En temps reel, choisir apres validation qualite/latence/robustesse; FLAML est ici le candidat mesure le plus rapide.
+4. Object not found signifie que le modele H2O n'est pas disponible dans l'etat memoire du serveur, par exemple apres redemarrage. Une sonde de sante verifiant le modele et une inference periodique peuvent declencher une alerte.
+5. Au TP6, manuel F1=0,8669 et FLAML F1=0,8441; H2O n'a pas de mesure dans le rapport. Choisir aussi selon latence, taille, cout, stabilite, dependances, explicabilite, securite et maintenance.
+6. Conserver donnees/empreintes, code/commit, split, graine, configuration AutoML, versions H2O/Java/Python/paquets, metriques, artefact et environnement.

@@ -1,331 +1,331 @@
 [
-  {
-    "id": "tab-tp7-monitor",
-    "type": "tab",
-    "label": "Surveiller le modele",
-    "disabled": false,
-    "info": "TP7 - surveillance invocation FLAML"
-  },
-  {
-    "id": "inject-tp7",
-    "type": "inject",
-    "z": "tab-tp7-monitor",
-    "name": "Toutes les 10 s",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "10",
-    "crontab": "",
-    "once": false,
-    "onceDelay": 0.1,
-    "topic": "",
-    "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
-    "payloadType": "json",
-    "x": 160,
-    "y": 120,
-    "wires": [
-      [
-        "http-model-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "http-model-tp7",
-    "type": "http request",
-    "z": "tab-tp7-monitor",
-    "name": "Modele FLAML /invocations",
-    "method": "POST",
-    "ret": "obj",
-    "paytoqs": "ignore",
-    "url": "http://127.0.0.1:8101/invocations",
-    "tls": "",
-    "persist": false,
-    "proxy": "",
-    "insecureHTTPParser": false,
-    "authType": "",
-    "senderr": false,
-    "headers": [],
-    "x": 430,
-    "y": 120,
-    "wires": [
-      [
-        "switch-fraud-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "switch-fraud-tp7",
-    "type": "switch",
-    "z": "tab-tp7-monitor",
-    "name": "Fraude predite ?",
-    "property": "payload.predictions[0]",
-    "propertyType": "msg",
-    "rules": [
-      {
-        "t": "eq",
-        "v": "1",
-        "vt": "num"
-      },
-      {
-        "t": "eq",
-        "v": "0",
-        "vt": "num"
-      }
-    ],
-    "checkall": "true",
-    "repair": false,
-    "outputs": 2,
-    "x": 670,
-    "y": 120,
-    "wires": [
-      [
-        "change-fraud-tp7"
-      ],
-      [
-        "debug-normal-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "change-fraud-tp7",
-    "type": "change",
-    "z": "tab-tp7-monitor",
-    "name": "Message d'alerte",
-    "rules": [
-      {
-        "t": "set",
-        "p": "payload",
-        "pt": "msg",
-        "to": "Transaction suspecte : 8500 MAD la nuit",
-        "tot": "str"
-      }
-    ],
-    "action": "",
-    "property": "",
-    "from": "",
-    "to": "",
-    "reg": false,
-    "x": 900,
-    "y": 80,
-    "wires": [
-      [
-        "debug-fraud-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "debug-fraud-tp7",
-    "type": "debug",
-    "z": "tab-tp7-monitor",
-    "name": "Alerte fraude",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "statusVal": "payload",
-    "statusType": "auto",
-    "x": 1110,
-    "y": 80,
-    "wires": []
-  },
-  {
-    "id": "debug-normal-tp7",
-    "type": "debug",
-    "z": "tab-tp7-monitor",
-    "name": "Transaction normale",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "statusVal": "payload",
-    "statusType": "auto",
-    "x": 900,
-    "y": 160,
-    "wires": []
-  },
-  {
-    "id": "catch-model-tp7",
-    "type": "catch",
-    "z": "tab-tp7-monitor",
-    "name": "Erreur d'appel",
-    "scope": [
-      "http-model-tp7"
-    ],
-    "uncaught": false,
-    "x": 400,
-    "y": 250,
-    "wires": [
-      [
-        "change-error-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "change-error-tp7",
-    "type": "change",
-    "z": "tab-tp7-monitor",
-    "name": "Horodater l'incident",
-    "rules": [
-      {
-        "t": "set",
-        "p": "payload",
-        "pt": "msg",
-        "to": "$now() & ' ALERTE service indisponible : ' & error.message",
-        "tot": "jsonata"
-      }
-    ],
-    "action": "",
-    "property": "",
-    "from": "",
-    "to": "",
-    "reg": false,
-    "x": 650,
-    "y": 250,
-    "wires": [
-      [
-        "debug-error-tp7",
-        "file-error-tp7"
-      ]
-    ]
-  },
-  {
-    "id": "debug-error-tp7",
-    "type": "debug",
-    "z": "tab-tp7-monitor",
-    "name": "Alerte service",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "statusVal": "payload",
-    "statusType": "auto",
-    "x": 880,
-    "y": 250,
-    "wires": []
-  },
-  {
-    "id": "file-error-tp7",
-    "type": "file",
-    "z": "tab-tp7-monitor",
-    "name": "Journal incidents",
-    "filename": "C:\\Users\\pc\\Desktop\\mlops\\tp-mlops\\reports\\alertes.log",
-    "filenameType": "str",
-    "appendNewline": true,
-    "createDir": true,
-    "overwriteFile": "false",
-    "encoding": "none",
-    "x": 890,
-    "y": 320,
-    "wires": [
-      []
-    ]
-  },
-  {
-    "id": "tab-tp7-trigger",
-    "type": "tab",
-    "label": "Relancer le retrain",
-    "disabled": false,
-    "info": "Declenche le deploiement Prefect hebdomadaire"
-  },
-  {
-    "id": "inject-tp7-trigger",
-    "type": "inject",
-    "z": "tab-tp7-trigger",
-    "name": "Lancer le reentrainement",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "",
-    "crontab": "",
-    "once": false,
-    "onceDelay": 0.1,
-    "topic": "",
-    "payload": "{}",
-    "payloadType": "json",
-    "x": 190,
-    "y": 120,
-    "wires": [
-      [
-        "http-prefect-trigger"
-      ]
-    ]
-  },
-  {
-    "id": "http-prefect-trigger",
-    "type": "http request",
-    "z": "tab-tp7-trigger",
-    "name": "Prefect : creer execution",
-    "method": "POST",
-    "ret": "obj",
-    "paytoqs": "ignore",
-    "url": "http://127.0.0.1:4200/api/deployments/878de20d-b3e7-4451-8c86-3733faa12dca/create_flow_run",
-    "tls": "",
-    "persist": false,
-    "proxy": "",
-    "insecureHTTPParser": false,
-    "authType": "",
-    "senderr": false,
-    "headers": [],
-    "x": 460,
-    "y": 120,
-    "wires": [
-      [
-        "change-prefect-summary"
-      ]
-    ]
-  },
-  {
-    "id": "change-prefect-summary",
-    "type": "change",
-    "z": "tab-tp7-trigger",
-    "name": "Resume",
-    "rules": [
-      {
-        "t": "set",
-        "p": "payload",
-        "pt": "msg",
-        "to": "'Execution ' & payload.name & ' creee, etat : ' & payload.state.name",
-        "tot": "jsonata"
-      }
-    ],
-    "action": "",
-    "property": "",
-    "from": "",
-    "to": "",
-    "reg": false,
-    "x": 710,
-    "y": 120,
-    "wires": [
-      [
-        "debug-prefect-summary"
-      ]
-    ]
-  },
-  {
-    "id": "debug-prefect-summary",
-    "type": "debug",
-    "z": "tab-tp7-trigger",
-    "name": "Reponse Prefect",
-    "active": true,
-    "tosidebar": true,
-    "console": false,
-    "tostatus": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "statusVal": "payload",
-    "statusType": "auto",
-    "x": 950,
-    "y": 120,
-    "wires": []
-  }
+    {
+        "id": "tab-tp7-trigger",
+        "type": "tab",
+        "label": "Relancer le retrain",
+        "disabled": false,
+        "info": "Declenche le deploiement Prefect hebdomadaire"
+    },
+    {
+        "id": "tab-tp7-monitor",
+        "type": "tab",
+        "label": "Surveiller le modele",
+        "disabled": false,
+        "info": "TP7 - surveillance invocation FLAML"
+    },
+    {
+        "id": "inject-tp7-trigger",
+        "type": "inject",
+        "z": "tab-tp7-trigger",
+        "name": "Lancer le reentrainement",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "http-prefect-trigger"
+            ]
+        ]
+    },
+    {
+        "id": "http-prefect-trigger",
+        "type": "http request",
+        "z": "tab-tp7-trigger",
+        "name": "Prefect : creer execution",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:4200/api/deployments/878de20d-b3e7-4451-8c86-3733faa12dca/create_flow_run",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 460,
+        "y": 120,
+        "wires": [
+            [
+                "change-prefect-summary"
+            ]
+        ]
+    },
+    {
+        "id": "change-prefect-summary",
+        "type": "change",
+        "z": "tab-tp7-trigger",
+        "name": "Resume",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Execution ' & payload.name & ' creee, etat : ' & payload.state.name",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 710,
+        "y": 120,
+        "wires": [
+            [
+                "debug-prefect-summary"
+            ]
+        ]
+    },
+    {
+        "id": "debug-prefect-summary",
+        "type": "debug",
+        "z": "tab-tp7-trigger",
+        "name": "Reponse Prefect",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 950,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "inject-tp7",
+        "type": "inject",
+        "z": "tab-tp7-monitor",
+        "name": "Toutes les 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+        "payloadType": "json",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "http-model-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "http-model-tp7",
+        "type": "http request",
+        "z": "tab-tp7-monitor",
+        "name": "Modele FLAML /invocations",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8101/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 430,
+        "y": 120,
+        "wires": [
+            [
+                "switch-fraud-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "switch-fraud-tp7",
+        "type": "switch",
+        "z": "tab-tp7-monitor",
+        "name": "Fraude predite ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 670,
+        "y": 120,
+        "wires": [
+            [
+                "change-fraud-tp7"
+            ],
+            [
+                "debug-normal-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "change-fraud-tp7",
+        "type": "change",
+        "z": "tab-tp7-monitor",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Transaction suspecte : 8500 MAD la nuit",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 900,
+        "y": 80,
+        "wires": [
+            [
+                "debug-fraud-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "debug-fraud-tp7",
+        "type": "debug",
+        "z": "tab-tp7-monitor",
+        "name": "Alerte fraude",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "debug-normal-tp7",
+        "type": "debug",
+        "z": "tab-tp7-monitor",
+        "name": "Transaction normale",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 900,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "catch-model-tp7",
+        "type": "catch",
+        "z": "tab-tp7-monitor",
+        "name": "Erreur d'appel",
+        "scope": [
+            "http-model-tp7"
+        ],
+        "uncaught": false,
+        "x": 400,
+        "y": 250,
+        "wires": [
+            [
+                "change-error-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "change-error-tp7",
+        "type": "change",
+        "z": "tab-tp7-monitor",
+        "name": "Horodater l'incident",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & ' ALERTE service indisponible : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 650,
+        "y": 250,
+        "wires": [
+            [
+                "debug-error-tp7",
+                "file-error-tp7"
+            ]
+        ]
+    },
+    {
+        "id": "debug-error-tp7",
+        "type": "debug",
+        "z": "tab-tp7-monitor",
+        "name": "Alerte service",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 880,
+        "y": 250,
+        "wires": []
+    },
+    {
+        "id": "file-error-tp7",
+        "type": "file",
+        "z": "tab-tp7-monitor",
+        "name": "Journal incidents",
+        "filename": "C:\\Users\\pc\\Desktop\\mlops\\tp-mlops\\reports\\alertes.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 890,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    }
 ]

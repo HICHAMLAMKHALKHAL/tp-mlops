@@ -1,0 +1,12 @@
+TP11 - Applications web et mobiles
+Etat: Django check et migrations passent; les essais complets navigateur/mobile/conteneur ne sont pas tous consignes.
+1. Le modele calcule sur les valeurs numeriques et ignore les regles metier. Validation dans formulaire Flask v2, schema Pydantic API, formulaire Django et validation mobile.
+2. Flask embarque une copie du modele et doit etre redeploye avec elle. Django appelle le contrat API; on peut changer le modele cote API sans republier le site si le contrat reste compatible.
+3. models.py definit les enregistrements; forms.py valide les champs; views.py orchestre et appelle le service; urls.py relie routes/vues; admin.py configure l'administration. La base garde l'historique applicatif; les logs API gardent des metadonnees techniques minimales sans donnees personnelles.
+4. Le navigateur applique CORS entre origines. Django serveur-a-serveur et application native ne sont pas soumis a la politique CORS du navigateur. Pour le port 8090, ajouter http://localhost:8090 a ORIGINES_WEB puis redemarrer l'API.
+5. Dans emulateur Android, localhost designe l'emulateur; 10.0.2.2 designe l'hote. Chrome utilise localhost du poste, donc 10.0.2.2 y echoue. Flutter choisit via kIsWeb: localhost web, 10.0.2.2 emulateur. Telephone reel: IP LAN du poste.
+6. Tester la couche service isole reseau, authentification, statuts HTTP, parsing et timeout des problemes d'ecran. Sans timeout, le chargement peut durer indefiniment.
+7. Etats: saisie initiale, chargement, succes, erreur. Desactiver le bouton pendant l'appel evite les doublons et rend l'attente visible.
+8. Le contrat HTTP versionne et les routes/JSON stables permettent de remplacer le processus local par un conteneur sans modifier les applications.
+9. Une cle integree dans un client mobile distribue est extractible et n'est pas secrete. Pour une application publique: authentifier les utilisateurs, garder les secrets cote serveur, utiliser des jetons courts et limiter le debit.
+10. En production: API HTTPS avec certificat valide; cote Android desactiver HTTP en clair et n'autoriser que les domaines securises. Ne pas embarquer une cle de demonstration.

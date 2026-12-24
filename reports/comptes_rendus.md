@@ -1,4 +1,4 @@
-﻿# Comptes rendus TP MLOps 1 a 7
+# Comptes rendus TP MLOps 1 a 7
 
 ## TP1
 1. Un parametre est un reglage d'entree fixe pour une execution (p. ex. `max_depth=12`); une metrique est un resultat mesure (p. ex. `f1_test=0.8669`).

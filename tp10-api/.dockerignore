@@ -1,0 +1,6 @@
+.env
+certs/
+tests/
+attaques/
+__pycache__/
+api/brouillon.py
